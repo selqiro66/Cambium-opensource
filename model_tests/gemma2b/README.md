@@ -1,8 +1,8 @@
 # Gemma-2B fingerprint evaluation
 
-Gemma-2B uses multi-query attention with a single KV head per layer. To preserve its attention structure and model performance, we apply 30% pruning to MLP channels only and leave attention unpruned.
+We provide a checkpoint of **Gemma-2B after 30% MLP pruning and recovery** for fingerprint evaluation. Gemma-2B uses a single KV head per layer. To preserve its attention structure and model performance, only MLP channels are pruned.
 
-We provide a checkpoint of **Gemma-2B after 30% MLP pruning and recovery** for fingerprint evaluation. To test it, run from this folder:
+Run from this folder:
 
 ```bash
 pip install -r requirements.txt
@@ -18,13 +18,8 @@ Expected results:
 | Successful detections | 196/200 |
 | FSR | 98.00% |
 
-The evaluation queries one fingerprint pair 200 times and prints each similarity. Detailed results are saved to `results/results.json` and `results/results.csv`.
+The test samples one fingerprint pair 200 times and prints each similarity. Results are saved to `results/results.json` and `results/results.csv`.
 
+Missing weights are downloaded automatically from the repository's GitHub Release. Private-repository access requires Git Credential Manager sign-in or `GITHUB_TOKEN`. Recorded sampling settings are in `manifest.json`; results may vary across runtimes.
 
-
-
-The recorded result was reproduced by fresh inference with this released checkpoint. It evaluates one unique fingerprint pair sampled 200 times with one seed, rather than the paper's two-pair, three-seed evaluation or its VSR trials. Runtime and sampling differences can affect a new run. These weights were produced by the experiment training pipeline; the revised Part 1 code has not been used to retrain these full-size models.
-
-See [THIRD_PARTY.md](THIRD_PARTY.md) and [model/MODEL_LICENSE.md](model/MODEL_LICENSE.md) for model licensing and attribution.
-
-On a fresh Git clone, the test command downloads missing weight files from the private checkpoints-v1 GitHub Release and verifies their checksums. Sign in through Git Credential Manager or set GITHUB_TOKEN with repository read access while the repository is private. Existing local weights are used directly.
+Model licensing and attribution: [THIRD_PARTY.md](THIRD_PARTY.md).

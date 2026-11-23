@@ -37,7 +37,7 @@ Generate a natural response to each private prompt and use the prompt/response r
 
 Freeze the base model and train LoRA adapters on the attention and MLP projections. Compute the fingerprint and retrieved-reference gradients with respect to the Q/V LoRA parameters, retaining their computation graphs. Add the differentiable consistency penalty `1 - cos(g_fp, g_sub)` to the task and fingerprint losses, then differentiate the complete objective to update all trainable LoRA parameters. Merge the trained adapters into the base model to obtain the fingerprinted model.
 
-The objective follows Equations (6)–(7): `L_total = L_task + fingerprint_weight * L_fp + beta_align * L_penalty`. As in the released Llama experiment, the example uses `beta_align=0.1`, computes the penalty on the last microbatch of each eight-microbatch accumulation group, and scales its weight by eight before accumulation normalization. Final gradients are detached only after differentiating the complete objective. Non-reentrant checkpointing and eager attention support the required second derivatives.
+The objective follows Equations (6)–(7): `L_total = L_task + fingerprint_weight * L_fp + beta_align * L_penalty`. The example uses `beta_align=0.1`.
 
 **Code:** [`training.py`](rank_fingerprint/training.py), especially `gradient_consistency_penalty()`, `cosine_alignment_penalty()`, and `train_fingerprint()`; [`modeling.py`](rank_fingerprint/modeling.py) handles adapter attachment and merging. The command entry points are [`cli/train.py`](rank_fingerprint/cli/train.py) and [`cli/merge.py`](rank_fingerprint/cli/merge.py).
 
@@ -73,13 +73,7 @@ rankfp-verify --config configs/cambium_example.yaml
 
 Task-data preparation is implemented in [`cli/prepare_c4.py`](rank_fingerprint/cli/prepare_c4.py). Configuration loading and artifact validation are implemented in [`config.py`](rank_fingerprint/config.py) and [`cli/validate.py`](rank_fingerprint/cli/validate.py).
 
-### Validation scope
-
-The revised Part 1 training implementation has passed ten local tests, including finite-difference checks of the consistency-penalty gradient, a check that the penalty changes parameter updates, and a randomly initialized tiny Llama with real PEFT LoRA adapters and non-reentrant checkpointing. A complete 7B training, merge, and verification run has not been repeated with this revised implementation. The optional legacy GPTQ backend installed in the validation environment was disabled for the dense-LoRA integration test, as in the experiment runner.
-
-The example uses two fingerprint pairs and per-pair Top-500 references. Its 3–4-token responses and punctuation filtering are implementation choices for this release. The checkpoints in Part 2 were produced by the experiment training pipeline, not retrained with this revised Part 1 code. The release does not claim an end-to-end reproduction of all experiments in the paper.
-
-See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) for the completed checks and their scope. Run `python -m unittest discover -s tests -v` and `python tools/audit_release.py` to repeat the method tests and offline release-file checks.
+The revised Part 1 implementation has passed small-model tests; full-scale training has not been repeated with this revision. Part 2 reports measured results from the released checkpoints.
 
 ### Tips
 
@@ -87,11 +81,11 @@ We find that the number of tokens in a fingerprint response also matters for ver
 
 ## Part 2: Model tests
 
-In this part, we release checkpoints of models fingerprinted with Cambium and subsequently subjected to substantial pruning for public testing. Models differ in their original size and in the pruning severity and structures they can tolerate; the pruning setup for each checkpoint is described below. The paper defines L5 by post-recovery perplexity degradation, rather than by a fixed pruning ratio; these checkpoint demonstrations have not been independently calibrated to reproduce that level exactly.
+In this part, we release checkpoints of models fingerprinted with Cambium and subsequently subjected to substantial pruning for testing. Models differ in their original size and the pruning settings they can tolerate; each checkpoint's setup is described below.
 
-**FSR (fingerprint success rate)** is the fraction of individual fingerprint queries that pass the similarity-based verification rule. The results below were reproduced by fresh inference with the bundled checkpoints. Each test samples one unique fingerprint pair 200 times with one seed. This differs from the paper's evaluation over two pairs and three seeds and does not measure its trial-level verification success rate (VSR). Results may vary across runtimes; sampling settings and the validated runtime are retained in each model folder.
+FSR (fingerprint success rate) measures the fraction of individual queries that pass verification. Each result below comes from 200 sampled queries of one fingerprint pair with one seed. These are checkpoint demonstrations.
 
-Model weight files are distributed individually in the repository's `checkpoints-v1` GitHub Release. On a fresh clone, the test command downloads missing weights for the selected model and verifies their SHA-256 values before evaluation. While the repository is private, authenticate Git Credential Manager with an account that can read it, or set `GITHUB_TOKEN` with repository read access. Existing local model files are preserved. No model archive is required.
+On a fresh Git clone, the test command downloads the selected model's weights from the `checkpoints-v1` GitHub Release and verifies their checksums. While the repository is private, sign in through Git Credential Manager or set `GITHUB_TOKEN` with repository read access.
 
 ### Gemma-2B
 
@@ -171,9 +165,4 @@ Code is released under [Apache License 2.0](LICENSE). Model weights and tokenize
 | Llama-2-7B | [Llama 2 Community License and Acceptable Use Policy](model_tests/llama7b/model/MODEL_LICENSE.md) |
 | Sentence encoders | Apache 2.0; the upstream model card and attribution are retained in each `sentence_encoder/` folder |
 
-The Apache code license does not override the model licenses. Each checkpoint includes its upstream license, required attribution, and modification notices. See [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE_SOURCES.json](LICENSE_SOURCES.json) for the source inventory. These files document the distribution terms; they do not establish a publisher's separate access rights, organizational eligibility, or commercial permissions.
-
-
-
-
-
+The Apache code license does not override the model licenses. Each checkpoint includes its upstream license, required attribution, and modification notices. See [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE_SOURCES.json](LICENSE_SOURCES.json) for the source inventory.

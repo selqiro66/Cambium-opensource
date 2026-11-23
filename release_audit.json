@@ -81,7 +81,7 @@
       "fresh_inference_in_this_audit": false
     }
   ],
-  "checked_local_document_links": 84,
+  "checked_local_document_links": 79,
   "scope": "Offline integrity, license-file inventory, standalone CLI help, and recorded-result consistency; no new full-size inference or training.",
   "rights_scope": "Checks bundled documents, not the publisher's upstream access, organizational eligibility, or commercial authorization."
 }
