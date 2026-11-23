@@ -1,0 +1,19 @@
+{
+  "retrieved_on": "2026-11-23",
+  "sources": [
+    {
+      "file": "model_tests/qwen3b/sentence_encoder/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/master/LICENSE",
+      "retrieved_on": "2026-11-23",
+      "sha256": "624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735"
+    },
+    {
+      "file": "model_tests/qwen3b/model/LICENSE",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B/raw/main/LICENSE",
+      "retrieved_on": "2026-11-23",
+      "sha256": "ef52482bb785733093dc9a2e8edd8e764c77d12d8e9d8f10a80c9b547d32d0f9"
+    }
+  ],
+  "encoder_model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "upstream_model": "https://huggingface.co/Qwen/Qwen2.5-3B"
+}

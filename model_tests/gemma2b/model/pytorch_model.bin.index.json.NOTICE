@@ -1,0 +1,5 @@
+MODIFIED CHECKPOINT FILE: pytorch_model.bin.index.json
+
+Derived from google/gemma-2b.
+Task fine-tuning, fingerprint embedding, structural pruning of 30% of MLP channels, and recovery fine-tuning. Attention was not structurally pruned.
+See LICENSE, MODEL_LICENSE.md, Notice, and MODIFICATIONS.md in this directory.

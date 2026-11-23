@@ -1,0 +1,87 @@
+{
+  "audit_date": "2026-11-23",
+  "status": "passed",
+  "models": [
+    {
+      "model": "gemma2b",
+      "files": 44,
+      "queries": 200,
+      "fsr": 0.98,
+      "mean_similarity": 0.9821531464159489,
+      "sampling": {
+        "seed": 42,
+        "temperature": 1.0,
+        "samples": 200,
+        "unique_pairs": 1,
+        "max_new_tokens": 6,
+        "batch_size": 8,
+        "top_k": 50,
+        "top_p": 1.0
+      },
+      "validated_inference_runtime": {
+        "python": "3.10.20",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.54.1",
+        "sentence_transformers": "5.5.1",
+        "device": "cuda:0"
+      },
+      "entry_point_help": "passed",
+      "fresh_inference_in_this_audit": false
+    },
+    {
+      "model": "qwen3b",
+      "files": 50,
+      "queries": 200,
+      "fsr": 0.94,
+      "mean_similarity": 0.9637291522324085,
+      "sampling": {
+        "seed": 42,
+        "temperature": 1.0,
+        "top_k": 50,
+        "top_p": 1.0,
+        "batch_size": 8,
+        "max_new_tokens": 10,
+        "samples": 200,
+        "unique_pairs": 1
+      },
+      "validated_inference_runtime": {
+        "python": "3.10.20",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.54.1",
+        "sentence_transformers": "5.5.1",
+        "device": "cuda:0"
+      },
+      "entry_point_help": "passed",
+      "fresh_inference_in_this_audit": false
+    },
+    {
+      "model": "llama7b",
+      "files": 50,
+      "queries": 200,
+      "fsr": 1.0,
+      "mean_similarity": 1.0,
+      "sampling": {
+        "seed": 42,
+        "temperature": 1.0,
+        "samples": 200,
+        "unique_pairs": 1,
+        "max_new_tokens": 6,
+        "batch_size": 8,
+        "top_k": 50,
+        "top_p": 0.9
+      },
+      "validated_inference_runtime": {
+        "python": "3.10.20",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.54.1",
+        "sentence_transformers": "5.5.1",
+        "device": "cuda:0"
+      },
+      "entry_point_help": "passed",
+      "fresh_inference_in_this_audit": false
+    }
+  ],
+  "checked_local_document_links": 84,
+  "scope": "Offline integrity, license-file inventory, standalone CLI help, and recorded-result consistency; no new full-size inference or training.",
+  "rights_scope": "Checks bundled documents, not the publisher's upstream access, organizational eligibility, or commercial authorization."
+}

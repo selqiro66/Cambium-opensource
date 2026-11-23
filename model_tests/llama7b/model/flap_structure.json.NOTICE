@@ -1,0 +1,5 @@
+MODIFIED CHECKPOINT FILE: flap_structure.json
+
+Derived from meta-llama/Llama-2-7b-hf.
+Task fine-tuning, fingerprint embedding, blockwise structured pruning of MLP channels and coupled attention heads, and recovery fine-tuning.
+See LICENSE, MODEL_LICENSE.md, Notice, and MODIFICATIONS.md in this directory.

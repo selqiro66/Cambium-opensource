@@ -1,0 +1,2 @@
+# Preserve exact bytes used by the release manifests and license hashes.
+* -text

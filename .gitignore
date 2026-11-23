@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/
+artifacts/
+outputs/
+logs/
+*.egg-info/
+
+# Model weights are distributed as individual private GitHub Release assets.
+*.bin
+*.safetensors
+*.download

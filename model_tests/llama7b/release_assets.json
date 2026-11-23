@@ -1,0 +1,36 @@
+{
+  "repository": "selqiro66/Cambium-opensource",
+  "tag": "checkpoints-v1",
+  "assets": {
+    "model/pytorch_model-00001-of-00005.bin": {
+      "name": "llama7b-model-pytorch_model-00001-of-00005.bin",
+      "bytes": 1998684701,
+      "sha256": "d3307c7abb32bc9f8a4e39ebb7dd3b69d690991965e4a4846f57655f7afaebd8"
+    },
+    "model/pytorch_model-00002-of-00005.bin": {
+      "name": "llama7b-model-pytorch_model-00002-of-00005.bin",
+      "bytes": 1987190487,
+      "sha256": "68adcde636a3859112711029585c203843d855df4983e3bf29d698a2330a8906"
+    },
+    "model/pytorch_model-00003-of-00005.bin": {
+      "name": "llama7b-model-pytorch_model-00003-of-00005.bin",
+      "bytes": 1972509811,
+      "sha256": "336e5dc6e57100da6cb4ac89cd7194f89e350576cdbdde85d03e653ebc395be3"
+    },
+    "model/pytorch_model-00004-of-00005.bin": {
+      "name": "llama7b-model-pytorch_model-00004-of-00005.bin",
+      "bytes": 1985129675,
+      "sha256": "9dc3be5d911281a9589c507014e8cf6aa8d93403447a3aa7fda80849539e8c97"
+    },
+    "model/pytorch_model-00005-of-00005.bin": {
+      "name": "llama7b-model-pytorch_model-00005-of-00005.bin",
+      "bytes": 1318147177,
+      "sha256": "5d65bb0315077675355b9d170035bd33fe754d681c442daebe98c41367ee5c07"
+    },
+    "sentence_encoder/model.safetensors": {
+      "name": "sentence-encoder-model.safetensors",
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    }
+  }
+}

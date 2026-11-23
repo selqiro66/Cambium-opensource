@@ -1,0 +1,8 @@
+# Install an appropriate PyTorch build first (validated with torch 2.11.0+cu128).
+torch>=2.6
+transformers==4.54.1
+accelerate==1.13.0
+sentence-transformers==5.5.1
+numpy==2.2.6
+safetensors==0.7.0
+tokenizers==0.21.4

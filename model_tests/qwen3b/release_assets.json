@@ -1,0 +1,26 @@
+{
+  "repository": "selqiro66/Cambium-opensource",
+  "tag": "checkpoints-v1",
+  "assets": {
+    "model/pytorch_model-00001-of-00003.bin": {
+      "name": "qwen3b-model-pytorch_model-00001-of-00003.bin",
+      "bytes": 1961467917,
+      "sha256": "a90d89c5b985966b61a59404d266821a27a102bced2776bbdcb4393206be2e27"
+    },
+    "model/pytorch_model-00002-of-00003.bin": {
+      "name": "qwen3b-model-pytorch_model-00002-of-00003.bin",
+      "bytes": 1995126606,
+      "sha256": "f4c0119155189746d85d60ffddab1da26a4548f32b78a6bfbd7149340a66c8e5"
+    },
+    "model/pytorch_model-00003-of-00003.bin": {
+      "name": "qwen3b-model-pytorch_model-00003-of-00003.bin",
+      "bytes": 573320191,
+      "sha256": "04327d7ccf1193b33e77a046714664106e61123ed88f8aa1ee419d6ee3f8ebf8"
+    },
+    "sentence_encoder/model.safetensors": {
+      "name": "sentence-encoder-model.safetensors",
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "retrieved_on": "2026-11-23",
+  "sources": [
+    {
+      "file": "model_tests/gemma2b/sentence_encoder/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/master/LICENSE",
+      "retrieved_on": "2026-11-23",
+      "sha256": "624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735"
+    },
+    {
+      "file": "model_tests/gemma2b/model/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/google-gemma/docs/main/docs/resources/terms.md",
+      "retrieved_on": "2026-11-23",
+      "sha256": "f38b474ccafe793be39d4b649657245690bbed47c57dc3b11c8574a6232ea1b2"
+    },
+    {
+      "file": "model_tests/gemma2b/model/prohibited-use.md",
+      "source_url": "https://raw.githubusercontent.com/google-gemma/docs/main/docs/resources/prohibited-use.md",
+      "retrieved_on": "2026-11-23",
+      "sha256": "aeb24202b4e5b95dc387cf96996b62b23d8339ae250b7c8a1e4f6b89bf25c01f"
+    }
+  ],
+  "encoder_model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "upstream_model": "https://huggingface.co/google/gemma-2b"
+}

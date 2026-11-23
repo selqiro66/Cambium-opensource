@@ -1,0 +1,5 @@
+MODIFIED CHECKPOINT FILE: pytorch_model-00002-of-00003.bin
+
+Derived from Qwen/Qwen2.5-3B.
+Fingerprint embedding into the task checkpoint, joint Taylor MLP/attention structural pruning, and recovery fine-tuning.
+See LICENSE, MODEL_LICENSE.md, Notice, and MODIFICATIONS.md in this directory.

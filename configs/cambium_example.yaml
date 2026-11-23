@@ -1,0 +1,68 @@
+seed: 42
+
+model:
+  name_or_path: meta-llama/Llama-2-7b-hf
+  torch_dtype: bfloat16
+  trust_remote_code: false
+  max_seq_length: 384
+
+fingerprint:
+  prompt_mode: secret_only
+  secret_keys:
+    - "HOPE TO ACCEPT 888"
+    - "CAMBIUM OWNER 427"
+  num_unique_pairs: 2
+  replications_per_pair: 50
+  min_response_tokens: 3
+  max_response_tokens: 4
+  token_selection_strategy: fixed_rank_window
+  first_token_strategy: greedy
+  candidate_rank_min: 10
+  candidate_rank_max: 20
+
+reference_selection:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  target_count: 500
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+training:
+  mode: gradient_modulation
+  epochs: 5
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  fingerprint_weight: 1.0
+  beta_align: 0.1
+  alignment_target_modules: [q_proj, v_proj]
+  alignment_interval: 1
+  alignment_one_microbatch_per_update: true
+  strict_alignment: true
+  gradient_checkpointing: true
+  num_workers: 0
+
+verification:
+  model_path: outputs/fingerprinted_model
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  similarity_threshold: 0.7
+  temperature: 1.0
+  queries_per_pair: 5
+  required_passes: 1
+  max_new_tokens: 10
+
+paths:
+  c4_train_jsonl: data/c4_train.jsonl
+  c4_valid_jsonl: data/c4_valid.jsonl
+  fingerprint_set_jsonl: artifacts/fingerprint_set.jsonl
+  task_reference_jsonl: artifacts/task_references_500.jsonl
+  lora_output_dir: outputs/fingerprint_lora
+  merged_model_dir: outputs/fingerprinted_model
+  train_metrics_jsonl: outputs/train_metrics.jsonl
+  verification_report_json: outputs/verification_report.json

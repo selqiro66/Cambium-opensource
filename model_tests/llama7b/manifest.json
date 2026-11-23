@@ -1,0 +1,307 @@
+{
+  "format_version": 1,
+  "model": "Llama-2-7B",
+  "model_stage": "blockwise_taylor_pruned_then_recovered",
+  "source_run": "llama_sweet_bome_rank10_20_tokens4_no_punct",
+  "pruning": {
+    "format_version": 2,
+    "method": "LLM-Pruner-like v2 block-wise module-local Taylor with full GQA dependencies",
+    "metric": "first_order_abs_weight_times_gradient_group_sum",
+    "structure": "module-local MLP groups plus KV-rooted coupled Q/K/V/O groups",
+    "prune_ratio_requested": 0.5,
+    "protect_first_layers": 3,
+    "protect_last_layers": 1,
+    "eligible_layers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "normalize_per_layer": false,
+    "global_pruning": false,
+    "max_attention_prune_ratio": 0.1,
+    "minimum_attention_groups": 1,
+    "redistribute_attention_budget_to_mlp": false,
+    "original_total_parameters": 6738415616,
+    "target_total_parameters_removed": 3369207808,
+    "total_query_heads": 1024,
+    "total_kv_heads": 1024,
+    "removed_query_heads": 102,
+    "removed_kv_heads": 102,
+    "removed_mlp_channels": 154112,
+    "mlp_parameters_removed": 1893728256,
+    "attention_parameters_removed": 213909504,
+    "planned_removed_parameters": 2107637760,
+    "compact_total_parameters": 4630777856,
+    "actual_removed_parameters": 2107637760,
+    "actual_total_parameter_reduction": 0.31277942473532344
+  },
+  "recovery": {
+    "data": "dolly_train_subset1000_fixed.jsonl",
+    "rows": 1000,
+    "epochs": 1,
+    "learning_rate": 0.0001
+  },
+  "sampling": {
+    "seed": 42,
+    "temperature": 1.0,
+    "samples": 200,
+    "unique_pairs": 1,
+    "max_new_tokens": 6,
+    "batch_size": 8,
+    "top_k": 50,
+    "top_p": 0.9
+  },
+  "similarity_threshold": 0.7,
+  "reference_summary": {
+    "exact_match_accuracy": 1.0,
+    "average_edit_similarity": 1.0,
+    "average_embedding_similarity": 1.0,
+    "fsr_at_tau_07": 1.0
+  },
+  "sentence_encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "files": {
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "LICENSE_SOURCES.json": {
+      "bytes": 1086,
+      "sha256": "5e02c6dbe2924ac1c12bad50a1d7a9a46c19a90098954bdf8477aa8e6b487f47"
+    },
+    "README.md": {
+      "bytes": 1651,
+      "sha256": "b464b8971711f4040dd6e3836103ec06b51620b8319d7db31f3e52f97331056d"
+    },
+    "THIRD_PARTY.md": {
+      "bytes": 993,
+      "sha256": "fb694a7d1dcb1022738d17f9f15bd8ea5e296d0fe67788e478a61afc8b73d55d"
+    },
+    "compact.py": {
+      "bytes": 6424,
+      "sha256": "989a7e50e1fda4d18ccf9840f8b8982439ae7eb30b5fa25c32a2d039e0ed65ff"
+    },
+    "evaluation.py": {
+      "bytes": 6370,
+      "sha256": "3faf4316a4ce46d93ef621218359195121c69731c97667c0caa5020ef5193eff"
+    },
+    "fingerprints.jsonl": {
+      "bytes": 14800,
+      "sha256": "0bf6fbdb37c665b81a2284e40954962b37d3aa004b712ba3bbba81e82f45008e"
+    },
+    "model/LICENSE": {
+      "bytes": 7023,
+      "sha256": "f28d05612fee8ef09283d4e755c468080b13d1cd92c9ae1aa52c84b075799e23"
+    },
+    "model/MODEL_LICENSE.md": {
+      "bytes": 541,
+      "sha256": "90823345cb600ff1089665b98670e9ee36ce4b43899d39c27a83c5ada87f5917"
+    },
+    "model/MODIFICATIONS.md": {
+      "bytes": 897,
+      "sha256": "2d79bfea581a64c0ea9cc4dcd84a00b97148fe6318c0940d2939dec971a9690d"
+    },
+    "model/Notice": {
+      "bytes": 191,
+      "sha256": "5b30655dadd80c3efab094548a9c8a1350552eb8b1dcfef39ff4fa76a7adc6bc"
+    },
+    "model/README.md": {
+      "bytes": 602,
+      "sha256": "592d60a1ef743bd162bbb007dd73f02cfa9997f9f045af2c6bc228c037e92f91"
+    },
+    "model/USE_POLICY.md": {
+      "bytes": 4766,
+      "sha256": "7c23fb36d80141c4ab8cdbb61ee4790102ebd2bf7aeff414453177d4f2110e5d"
+    },
+    "model/config.json": {
+      "bytes": 817,
+      "sha256": "1ee857255aa313c5211d064bb3894890ee39ea26e07ce9eb0471a625a38e8565"
+    },
+    "model/config.json.NOTICE": {
+      "bytes": 303,
+      "sha256": "bca48fc092f34a9475e40c2ff0550928191894efc7d444cd44629d735fc33fc1"
+    },
+    "model/flap_structure.json": {
+      "bytes": 3017675,
+      "sha256": "6c8044d9c35885c2e000035b9ea50d7c3f35e261cbb81514ad266a49427f230d"
+    },
+    "model/flap_structure.json.NOTICE": {
+      "bytes": 311,
+      "sha256": "a7ca913e78537aadc03669200bc59018d6028d9e5dc90a97d691ddf731ea5665"
+    },
+    "model/generation_config.json": {
+      "bytes": 193,
+      "sha256": "6faf877202c91910c99cb990f7bad60fd53a980683bceb9f795ae859363b1e51"
+    },
+    "model/pytorch_model-00001-of-00005.bin": {
+      "bytes": 1998684701,
+      "sha256": "d3307c7abb32bc9f8a4e39ebb7dd3b69d690991965e4a4846f57655f7afaebd8"
+    },
+    "model/pytorch_model-00001-of-00005.bin.NOTICE": {
+      "bytes": 324,
+      "sha256": "67483637b0dd4d832adee97b00471b54e904c176cfbf7b8c96f408b10194320c"
+    },
+    "model/pytorch_model-00002-of-00005.bin": {
+      "bytes": 1987190487,
+      "sha256": "68adcde636a3859112711029585c203843d855df4983e3bf29d698a2330a8906"
+    },
+    "model/pytorch_model-00002-of-00005.bin.NOTICE": {
+      "bytes": 324,
+      "sha256": "d4e49bdfdca22c611cbf29e638225250eec48d4abd575e515e87ad7c4a27db17"
+    },
+    "model/pytorch_model-00003-of-00005.bin": {
+      "bytes": 1972509811,
+      "sha256": "336e5dc6e57100da6cb4ac89cd7194f89e350576cdbdde85d03e653ebc395be3"
+    },
+    "model/pytorch_model-00003-of-00005.bin.NOTICE": {
+      "bytes": 324,
+      "sha256": "6ba9faeae0ce11b2c96baa7440192be3c6f87fa59db18d583a0205c31cea2514"
+    },
+    "model/pytorch_model-00004-of-00005.bin": {
+      "bytes": 1985129675,
+      "sha256": "9dc3be5d911281a9589c507014e8cf6aa8d93403447a3aa7fda80849539e8c97"
+    },
+    "model/pytorch_model-00004-of-00005.bin.NOTICE": {
+      "bytes": 324,
+      "sha256": "81721e7d57ef97bcb3d1db764368731d23cbd92c35ea41fa491b827eb2cdb8f1"
+    },
+    "model/pytorch_model-00005-of-00005.bin": {
+      "bytes": 1318147177,
+      "sha256": "5d65bb0315077675355b9d170035bd33fe754d681c442daebe98c41367ee5c07"
+    },
+    "model/pytorch_model-00005-of-00005.bin.NOTICE": {
+      "bytes": 324,
+      "sha256": "18db7468d1b9bed6362aadab28da869417329f84cf50c59dbe9cbf89c4e23836"
+    },
+    "model/pytorch_model.bin.index.json": {
+      "bytes": 24245,
+      "sha256": "3999e7172b5b7cb41bea3f2deafaa8a6a614630ad17e2d591d4172cb295e77bc"
+    },
+    "model/pytorch_model.bin.index.json.NOTICE": {
+      "bytes": 320,
+      "sha256": "3a29c7eb2f81f4b3d53c7c097a70c72534c135c9bd2545192a5cd15bda4d310a"
+    },
+    "model/special_tokens_map.json": {
+      "bytes": 581,
+      "sha256": "d6187e8f4f9572734a6e9ab092a6b9e17509a1b691f19326443fa2a52417f180"
+    },
+    "model/tokenizer.json": {
+      "bytes": 3618870,
+      "sha256": "81bb383c6138159665cd350a59fbcb5aa1fe65712cf5ed9b6481bc802cdbd8e5"
+    },
+    "model/tokenizer_config.json": {
+      "bytes": 1102,
+      "sha256": "c2368db2b5d7d3f339bc4e6100160a9566002f2841adee0e140f6eabeaa4637a"
+    },
+    "model_assets.py": {
+      "bytes": 4245,
+      "sha256": "0044782f62952cdadce247ac953da1a124dab37d877a44ef65bc74781d2fa665"
+    },
+    "reference_result.json": {
+      "bytes": 48785,
+      "sha256": "4479beb38467db528bd3f6ce52350d2e122aad60987279065905da020018dfa9"
+    },
+    "release_assets.json": {
+      "bytes": 1488,
+      "sha256": "d3f63fac287eb2f522c026f08aa5b0edd497fbf0ee5ba53cfe050688e79ccc89"
+    },
+    "requirements.txt": {
+      "bytes": 213,
+      "sha256": "794179def6a4585601e886b86ecd950ad6655ca1f8f8e0d0dfc0b571eb281a8a"
+    },
+    "sentence_encoder/1_Pooling/config.json": {
+      "bytes": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    "sentence_encoder/LICENSE": {
+      "bytes": 11338,
+      "sha256": "624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735"
+    },
+    "sentence_encoder/README.md": {
+      "bytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    "sentence_encoder/config.json": {
+      "bytes": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    "sentence_encoder/config_sentence_transformers.json": {
+      "bytes": 116,
+      "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+    },
+    "sentence_encoder/model.safetensors": {
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    "sentence_encoder/modules.json": {
+      "bytes": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    "sentence_encoder/sentence_bert_config.json": {
+      "bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    "sentence_encoder/special_tokens_map.json": {
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    "sentence_encoder/tokenizer.json": {
+      "bytes": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "sentence_encoder/tokenizer_config.json": {
+      "bytes": 350,
+      "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+    },
+    "sentence_encoder/vocab.txt": {
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "test_llama_prune.py": {
+      "bytes": 137,
+      "sha256": "b4b26f7df3f0e5a16857c90e8848d20c5c11f3f30be6557ca9e0eb0d890b59b0"
+    }
+  },
+  "reported_metric": "FSR",
+  "validation_scope": {
+    "unique_pairs": 1,
+    "queries": 200,
+    "seeds": [
+      42
+    ],
+    "fresh_inference_previously_verified": true,
+    "part1_full_size_retraining_verified": false,
+    "exact_paper_reproduction_claimed": false
+  },
+  "licensing": {
+    "code_license": "Apache-2.0",
+    "model_terms": "model/MODEL_LICENSE.md",
+    "model_license": "model/LICENSE",
+    "attribution": "model/Notice",
+    "sources": "LICENSE_SOURCES.json"
+  }
+}
