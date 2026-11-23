@@ -160,4 +160,3 @@ Code is released under [Apache License 2.0](LICENSE). Model weights and tokenize
 | Llama-2-7B | [Llama 2 Community License and Acceptable Use Policy](model_tests/llama7b/model/MODEL_LICENSE.md) |
 | Sentence encoders | Apache 2.0; the upstream model card and attribution are retained in each `sentence_encoder/` folder |
 
-The Apache code license does not override the model licenses. Each checkpoint includes its upstream license, required attribution, and modification notices. See [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE_SOURCES.json](LICENSE_SOURCES.json) for the source inventory.
