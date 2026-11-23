@@ -218,8 +218,8 @@
       "sha256": "c2368db2b5d7d3f339bc4e6100160a9566002f2841adee0e140f6eabeaa4637a"
     },
     "model_assets.py": {
-      "bytes": 4668,
-      "sha256": "53491cef60f5012cbf59ad49336a1ced4e13fd105423400adda6e68cf9b5583a"
+      "bytes": 5010,
+      "sha256": "f915feb9d588a1a6ddb431fa4295f1673da6945ef6befb70b4c6069a791b85ac"
     },
     "reference_result.json": {
       "bytes": 48785,
@@ -230,8 +230,8 @@
       "sha256": "d3f63fac287eb2f522c026f08aa5b0edd497fbf0ee5ba53cfe050688e79ccc89"
     },
     "requirements.txt": {
-      "bytes": 213,
-      "sha256": "794179def6a4585601e886b86ecd950ad6655ca1f8f8e0d0dfc0b571eb281a8a"
+      "bytes": 232,
+      "sha256": "5158319c3f8ee4bd40cadb5b483df29373cdf3df61d78bf9c71bd33a1d360ac6"
     },
     "sentence_encoder/1_Pooling/config.json": {
       "bytes": 190,

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import ssl
 import subprocess
 import urllib.error
 import urllib.request
@@ -17,7 +18,13 @@ class SafeRedirects(urllib.request.HTTPRedirectHandler):
 
 
 def open_request(request, timeout):
-    return urllib.request.build_opener(SafeRedirects()).open(request, timeout=timeout)
+    # Use a verified CA bundle rather than the Windows certificate store, which
+    # can contain entries that older Conda/OpenSSL builds cannot parse.
+    import certifi
+    context = ssl.create_default_context(cafile=os.environ.get('SSL_CERT_FILE') or certifi.where())
+    return urllib.request.build_opener(
+        SafeRedirects(), urllib.request.HTTPSHandler(context=context)
+    ).open(request, timeout=timeout)
 
 
 def github_token(username=None):
