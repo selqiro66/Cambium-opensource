@@ -73,7 +73,6 @@ rankfp-verify --config configs/cambium_example.yaml
 
 Task-data preparation is implemented in [`cli/prepare_c4.py`](rank_fingerprint/cli/prepare_c4.py). Configuration loading and artifact validation are implemented in [`config.py`](rank_fingerprint/config.py) and [`cli/validate.py`](rank_fingerprint/cli/validate.py).
 
-The revised Part 1 implementation has passed small-model tests; full-scale training has not been repeated with this revision. Part 2 reports measured results from the released checkpoints.
 
 ### Tips
 
