@@ -14,6 +14,7 @@ Gemma's Section 3.2 use restrictions and Prohibited Use Policy are incorporated 
 
 All three evaluation folders include `sentence-transformers/all-MiniLM-L6-v2`. Its upstream model card declares Apache 2.0; the model card and license, including upstream attribution, are retained in each `sentence_encoder/` directory. The sentence encoder was not fine-tuned for this release.
 
-[LICENSE_SOURCES.json](LICENSE_SOURCES.json) records official source URLs, retrieval date, and SHA-256 values of the accompanying license texts. Upstream license/policy files are preserved as downloaded. Markdown links inside those upstream copies are interpreted relative to their official source repositories; consult the recorded source URL for the original rendered page.
+Official license sources are recorded with each model: [Gemma](model_tests/gemma2b/LICENSE_SOURCES.json), [Qwen](model_tests/qwen3b/LICENSE_SOURCES.json), and [Llama](model_tests/llama7b/LICENSE_SOURCES.json). Upstream license/policy files are preserved as downloaded. Markdown links inside those upstream copies are interpreted relative to their official source repositories; consult the recorded source URL for the original rendered page.
 
 This release distributes experiment checkpoints, generated fingerprint data, and evaluation code. The Dolly/C4 task corpora used by the experiment or example workflow are not included. Adding or redistributing those datasets requires preserving their own terms and attribution.
+
