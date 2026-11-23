@@ -171,8 +171,8 @@
       "sha256": "680dc341d063893313a448e83db77eee0a8bb70cdfc4f983724e0a938b9ba9ec"
     },
     "model_assets.py": {
-      "bytes": 4245,
-      "sha256": "0044782f62952cdadce247ac953da1a124dab37d877a44ef65bc74781d2fa665"
+      "bytes": 4668,
+      "sha256": "53491cef60f5012cbf59ad49336a1ced4e13fd105423400adda6e68cf9b5583a"
     },
     "reference_result.json": {
       "bytes": 53197,

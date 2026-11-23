@@ -20,19 +20,26 @@ def open_request(request, timeout):
     return urllib.request.build_opener(SafeRedirects()).open(request, timeout=timeout)
 
 
-def github_token():
+def github_token(username=None):
     token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
     if token:
         return token
     env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
-    try:
-        result = subprocess.run(['git', 'credential', 'fill'], input='protocol=https\nhost=github.com\n\n',
-                                text=True, capture_output=True, env=env, timeout=20)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if result.returncode == 0:
-        values = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
-        return values.get('password')
+    # Multiple GitHub accounts may be saved locally. Prefer the repository
+    # owner's existing sign-in, then fall back to the default collaborator.
+    for account in ([username, None] if username else [None]):
+        query = 'protocol=https\nhost=github.com\n'
+        if account:
+            query += f'username={account}\n'
+        try:
+            result = subprocess.run(['git', 'credential', 'fill'], input=query + '\n',
+                                    text=True, capture_output=True, env=env, timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if result.returncode == 0:
+            values = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
+            if values.get('password'):
+                return values['password']
     return None
 
 
@@ -42,7 +49,7 @@ def ensure_model_assets(bundle):
     missing = [(relative, entry) for relative, entry in index['assets'].items() if not (bundle / relative).is_file()]
     if not missing:
         return
-    token = github_token()
+    token = github_token(index['repository'].split('/', 1)[0])
     headers = {'User-Agent': 'Cambium-checkpoint-download', 'Accept': 'application/vnd.github+json',
                'X-GitHub-Api-Version': '2022-11-28'}
     if token:
