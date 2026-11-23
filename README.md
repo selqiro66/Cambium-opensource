@@ -82,10 +82,6 @@ We find that the number of tokens in a fingerprint response also matters for ver
 
 In this part, we release checkpoints of models fingerprinted with Cambium and subsequently subjected to substantial pruning for testing. Models differ in their original size and the pruning settings they can tolerate; each checkpoint's setup is described below.
 
-FSR (fingerprint success rate) measures the fraction of individual queries that pass verification. Each result below comes from 200 sampled queries of one fingerprint pair with one seed. These are checkpoint demonstrations.
-
-On a fresh Git clone, the test command downloads the selected model's weights from the `checkpoints-v1` GitHub Release and verifies their checksums. While the repository is private, sign in through Git Credential Manager or set `GITHUB_TOKEN` with repository read access.
-
 ### Gemma-2B
 
 Gemma-2B uses multi-query attention with a single KV head per layer. To preserve its attention structure and model performance, we apply 30% pruning to MLP channels only and leave attention unpruned.
